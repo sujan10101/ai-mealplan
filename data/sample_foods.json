@@ -1,0 +1,202 @@
+[
+  {
+    "name": "Chicken Breast",
+    "calories": 165,
+    "protein_g": 31,
+    "carbs_g": 0,
+    "fat_g": 3.6,
+    "description": "Chicken Breast (100g): 165 calories, 31g protein, 0g carbs, 3.6g fat. A lean, high-protein meat ideal for weight loss and muscle building. Rich in niacin, selenium, and phosphorus. Versatile — grill, bake, stir-fry, or poach."
+  },
+  {
+    "name": "Salmon",
+    "calories": 208,
+    "protein_g": 20,
+    "carbs_g": 0,
+    "fat_g": 13,
+    "description": "Salmon (100g): 208 calories, 20g protein, 0g carbs, 13g fat. Fatty fish loaded with omega-3 fatty acids that support heart and brain health. Excellent source of vitamin D and B12. Best baked, grilled, or pan-seared."
+  },
+  {
+    "name": "Eggs",
+    "calories": 155,
+    "protein_g": 13,
+    "carbs_g": 1.1,
+    "fat_g": 11,
+    "description": "Eggs (100g / ~2 large eggs): 155 calories, 13g protein, 1.1g carbs, 11g fat. A complete protein containing all essential amino acids. High in choline and vitamin B12. Great for breakfast as scrambled, boiled, or omelette."
+  },
+  {
+    "name": "Greek Yogurt",
+    "calories": 59,
+    "protein_g": 10,
+    "carbs_g": 3.6,
+    "fat_g": 0.4,
+    "description": "Greek Yogurt, plain non-fat (100g): 59 calories, 10g protein, 3.6g carbs, 0.4g fat. High in protein and probiotics that support gut health. Excellent breakfast base or snack. Add berries or honey for flavour."
+  },
+  {
+    "name": "Tuna (canned in water)",
+    "calories": 116,
+    "protein_g": 25.5,
+    "carbs_g": 0,
+    "fat_g": 1,
+    "description": "Canned Tuna in water (100g): 116 calories, 25.5g protein, 0g carbs, 1g fat. A very lean, affordable protein source. High in omega-3s and vitamin D. Quick to use in salads, sandwiches, or pasta."
+  },
+  {
+    "name": "Lean Ground Beef (90% lean)",
+    "calories": 215,
+    "protein_g": 26,
+    "carbs_g": 0,
+    "fat_g": 12,
+    "description": "Lean Ground Beef 90/10 (100g): 215 calories, 26g protein, 0g carbs, 12g fat. Good source of iron, zinc, and B12. Great for muscle gain. Use in tacos, burgers, pasta sauce, or stir-fry."
+  },
+  {
+    "name": "Tofu (firm)",
+    "calories": 76,
+    "protein_g": 8,
+    "carbs_g": 1.9,
+    "fat_g": 4.8,
+    "description": "Firm Tofu (100g): 76 calories, 8g protein, 1.9g carbs, 4.8g fat. Plant-based complete protein, good for vegetarians and vegans. Contains calcium and iron. Absorbs flavours well — marinate and pan-fry, bake, or crumble into scrambles."
+  },
+  {
+    "name": "Brown Rice",
+    "calories": 112,
+    "protein_g": 2.3,
+    "carbs_g": 23,
+    "fat_g": 0.9,
+    "description": "Brown Rice, cooked (100g): 112 calories, 2.3g protein, 23g carbs, 0.9g fat. Whole grain with fibre that keeps you full longer than white rice. Good source of magnesium and B vitamins. Pairs with almost any protein."
+  },
+  {
+    "name": "Oats",
+    "calories": 389,
+    "protein_g": 17,
+    "carbs_g": 66,
+    "fat_g": 7,
+    "description": "Rolled Oats, dry (100g): 389 calories, 17g protein, 66g carbs, 7g fat. High in soluble fibre (beta-glucan) which lowers cholesterol and keeps you full. Great breakfast base — overnight oats, porridge, or added to smoothies."
+  },
+  {
+    "name": "Quinoa",
+    "calories": 120,
+    "protein_g": 4.4,
+    "carbs_g": 22,
+    "fat_g": 1.9,
+    "description": "Quinoa, cooked (100g): 120 calories, 4.4g protein, 22g carbs, 1.9g fat. One of the few plant foods that contains all 9 essential amino acids. Gluten-free grain high in iron and magnesium. Use as a rice substitute or salad base."
+  },
+  {
+    "name": "Whole Wheat Bread",
+    "calories": 247,
+    "protein_g": 13,
+    "carbs_g": 41,
+    "fat_g": 4.2,
+    "description": "Whole Wheat Bread (100g / ~3 slices): 247 calories, 13g protein, 41g carbs, 4.2g fat. Higher in fibre and nutrients than white bread. Good for sustained energy. Use for sandwiches or toast with eggs or nut butter."
+  },
+  {
+    "name": "Sweet Potato",
+    "calories": 86,
+    "protein_g": 1.6,
+    "carbs_g": 20,
+    "fat_g": 0.1,
+    "description": "Sweet Potato, baked (100g): 86 calories, 1.6g protein, 20g carbs, 0.1g fat. Extremely high in beta-carotene (vitamin A) and fibre. Natural sweetness makes it easy to eat. Bake, mash, or cube for roasted side dishes."
+  },
+  {
+    "name": "Broccoli",
+    "calories": 34,
+    "protein_g": 2.8,
+    "carbs_g": 7,
+    "fat_g": 0.4,
+    "description": "Broccoli, raw (100g): 34 calories, 2.8g protein, 7g carbs, 0.4g fat. Low-calorie vegetable packed with vitamin C, K, and folate. High in fibre. Steam, roast, or stir-fry. Excellent for weight loss as it is very filling."
+  },
+  {
+    "name": "Spinach",
+    "calories": 23,
+    "protein_g": 2.9,
+    "carbs_g": 3.6,
+    "fat_g": 0.4,
+    "description": "Spinach, raw (100g): 23 calories, 2.9g protein, 3.6g carbs, 0.4g fat. Very low calorie leafy green rich in iron, vitamin K, and folate. Wilts to a fraction of its volume when cooked. Add to omelettes, smoothies, or pasta."
+  },
+  {
+    "name": "Carrots",
+    "calories": 41,
+    "protein_g": 0.9,
+    "carbs_g": 10,
+    "fat_g": 0.2,
+    "description": "Carrots, raw (100g): 41 calories, 0.9g protein, 10g carbs, 0.2g fat. Rich in beta-carotene, vitamin K, and fibre. Naturally sweet and crunchy. Eat raw as a snack, roast as a side, or add to soups and stews."
+  },
+  {
+    "name": "Tomatoes",
+    "calories": 18,
+    "protein_g": 0.9,
+    "carbs_g": 3.9,
+    "fat_g": 0.2,
+    "description": "Tomatoes, raw (100g): 18 calories, 0.9g protein, 3.9g carbs, 0.2g fat. High in lycopene (antioxidant) and vitamin C. Very low calorie. Use fresh in salads, cooked in sauces, or roasted for depth of flavour."
+  },
+  {
+    "name": "Banana",
+    "calories": 89,
+    "protein_g": 1.1,
+    "carbs_g": 23,
+    "fat_g": 0.3,
+    "description": "Banana, medium (100g): 89 calories, 1.1g protein, 23g carbs, 0.3g fat. High in potassium and vitamin B6. Quick source of natural energy — great pre-workout snack. Add to oatmeal, smoothies, or eat as-is."
+  },
+  {
+    "name": "Apple",
+    "calories": 52,
+    "protein_g": 0.3,
+    "carbs_g": 14,
+    "fat_g": 0.2,
+    "description": "Apple, medium (100g): 52 calories, 0.3g protein, 14g carbs, 0.2g fat. High in quercetin and fibre (especially in the skin). Low-calorie satisfying snack. Pairs well with peanut butter for a protein + carb combination."
+  },
+  {
+    "name": "Blueberries",
+    "calories": 57,
+    "protein_g": 0.7,
+    "carbs_g": 14,
+    "fat_g": 0.3,
+    "description": "Blueberries, fresh (100g): 57 calories, 0.7g protein, 14g carbs, 0.3g fat. Among the highest antioxidant content of any fruit. Great for brain health. Add to oatmeal, Greek yogurt, or smoothies."
+  },
+  {
+    "name": "Avocado",
+    "calories": 160,
+    "protein_g": 2,
+    "carbs_g": 9,
+    "fat_g": 15,
+    "description": "Avocado (100g): 160 calories, 2g protein, 9g carbs, 15g fat. Rich in heart-healthy monounsaturated fats and potassium. High in fibre. Spread on toast, slice into salads, or blend into smoothies for creaminess."
+  },
+  {
+    "name": "Almonds",
+    "calories": 579,
+    "protein_g": 21,
+    "carbs_g": 22,
+    "fat_g": 50,
+    "description": "Almonds, raw (100g): 579 calories, 21g protein, 22g carbs, 50g fat. Energy-dense snack high in vitamin E and magnesium. A small handful (30g) is one serving. Great for muscle gain — eat as a snack or sprinkle on oatmeal."
+  },
+  {
+    "name": "Peanut Butter",
+    "calories": 588,
+    "protein_g": 25,
+    "carbs_g": 20,
+    "fat_g": 50,
+    "description": "Peanut Butter, natural (100g): 588 calories, 25g protein, 20g carbs, 50g fat. High in healthy fats and protein. Use in moderation (1-2 tbsp per serving). Great on toast, with apples, or blended into smoothies."
+  },
+  {
+    "name": "Olive Oil",
+    "calories": 884,
+    "protein_g": 0,
+    "carbs_g": 0,
+    "fat_g": 100,
+    "description": "Olive Oil, extra virgin (100g): 884 calories, 0g protein, 0g carbs, 100g fat. Rich in monounsaturated fats and polyphenols that reduce inflammation. Use for cooking, dressings, or drizzled over vegetables. 1 tbsp = ~120 calories."
+  },
+  {
+    "name": "Lentils",
+    "calories": 116,
+    "protein_g": 9,
+    "carbs_g": 20,
+    "fat_g": 0.4,
+    "description": "Lentils, cooked (100g): 116 calories, 9g protein, 20g carbs, 0.4g fat. Excellent plant-based protein and fibre source. Very budget-friendly. Use in soups, curries, or as a side dish. A staple for vegetarian meal plans."
+  },
+  {
+    "name": "Cottage Cheese",
+    "calories": 98,
+    "protein_g": 11,
+    "carbs_g": 3.4,
+    "fat_g": 4.3,
+    "description": "Cottage Cheese, low-fat (100g): 98 calories, 11g protein, 3.4g carbs, 4.3g fat. High in casein protein which digests slowly — great as a bedtime snack for muscle recovery. Eat with fruit, or use as a ricotta substitute in cooking."
+  }
+]

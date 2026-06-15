@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barik — AI Meal Planner</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-dark:  #2C5F3F;
+      --green-mid:   #3A7D56;
+      --green-light: #EBF5EF;
+      --cream:       #FAF8F4;
+      --white:       #FFFFFF;
+      --border:      #E4DDD3;
+      --text:        #1A1A1A;
+      --muted:       #7C7B78;
+      --red:         #C0392B;
+      --red-light:   #FDF0EF;
+      --shadow-sm:   0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md:   0 4px 16px rgba(0,0,0,0.08);
+      --radius:      14px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── Header ───────────────────────────── */
+    header {
+      background: var(--green-dark);
+      padding: 1.1rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo {
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .brand h1 {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 1.25rem;
+      color: #fff;
+      font-weight: 400;
+    }
+
+    .brand p {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.55);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* ── Layout ───────────────────────────── */
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 2rem 1rem 4rem;
+    }
+
+    /* ── Tabs ─────────────────────────────── */
+    .tabs {
+      display: flex;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 4px;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab {
+      flex: 1;
+      padding: 0.55rem 0.5rem;
+      text-align: center;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+
+    .tab.active {
+      background: var(--green-dark);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(44, 95, 63, 0.3);
+    }
+
+    .tab:not(.active):hover { color: var(--green-dark); background: var(--green-light); }
+
+    /* ── Page visibility ──────────────────── */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ── Card ─────────────────────────────── */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-title {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 0.3rem;
+    }
+
+    .card-subtitle {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    /* ── Form ─────────────────────────────── */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .field { margin-bottom: 1rem; }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--cream);
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+      appearance: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--green-mid);
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(58, 125, 86, 0.1);
+    }
+
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237C7B78' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.85rem center;
+      padding-right: 2.5rem;
+      cursor: pointer;
+    }
+
+    textarea { min-height: 90px; resize: vertical; }
+
+    /* ── Button ───────────────────────────── */
+    .btn {
+      width: 100%;
+      padding: 0.8rem;
+      margin-top: 0.5rem;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--green-dark);
+      color: #fff;
+      letter-spacing: 0.01em;
+      transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+      box-shadow: 0 2px 8px rgba(44, 95, 63, 0.25);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--green-mid);
+      box-shadow: 0 4px 14px rgba(44, 95, 63, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .btn:active:not(:disabled) { transform: translateY(0); }
+
+    .btn:disabled {
+      background: #A8C5B3;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    /* ── Toast notifications ──────────────── */
+    #toast {
+      position: fixed;
+      top: 1.25rem; right: 1.25rem;
+      padding: 0.75rem 1.1rem;
+      border-radius: 10px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      max-width: 320px;
+      box-shadow: var(--shadow-md);
+      transform: translateX(calc(100% + 1.5rem));
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 999;
+    }
+
+    #toast.show { transform: translateX(0); }
+    #toast.success { background: var(--green-dark); color: #fff; }
+    #toast.error   { background: var(--red);        color: #fff; }
+
+    /* ── Inline alert ─────────────────────── */
+    .alert {
+      display: none;
+      padding: 0.7rem 1rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-top: 1rem;
+    }
+
+    .alert.error   { background: var(--red-light); color: var(--red); display: block; }
+    .alert.info    { background: var(--green-light); color: var(--green-dark); display: block; }
+
+    /* ── Loading spinner ──────────────────── */
+    .loading-wrap {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      padding: 2.5rem 1rem;
+      text-align: center;
+    }
+
+    .loading-wrap.show { display: flex; }
+
+    .spinner {
+      width: 40px; height: 40px;
+      border: 3px solid var(--green-light);
+      border-top-color: var(--green-dark);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .loading-wrap p { font-size: 0.9rem; color: var(--muted); }
+    .loading-wrap strong { display: block; font-size: 1rem; color: var(--text); margin-bottom: 0.2rem; }
+
+    /* ── Meal plan output ─────────────────── */
+    .meal-output { display: none; margin-top: 1.25rem; }
+    .meal-output.show { display: block; }
+
+    .meal-output h3 {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--text);
+      margin: 1.25rem 0 0.6rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .meal-output h4 {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--green-dark);
+      margin: 1rem 0 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .meal-output ul { list-style: none; }
+
+    .meal-output ul li {
+      font-size: 0.875rem;
+      color: #3A3A3A;
+      padding: 0.35rem 0 0.35rem 1.3rem;
+      position: relative;
+      border-bottom: 1px solid #F5F2ED;
+      line-height: 1.5;
+    }
+
+    .meal-output ul li::before {
+      content: '·';
+      position: absolute;
+      left: 0.3rem;
+      color: var(--green-mid);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .meal-output p {
+      font-size: 0.875rem;
+      color: #3A3A3A;
+      line-height: 1.6;
+      margin-bottom: 0.5rem;
+    }
+
+    .calorie-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--green-light);
+      color: var(--green-dark);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .day-card {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .day-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--green-dark);
+      margin-bottom: 0.6rem;
+    }
+
+    .meal-row {
+      display: flex;
+      gap: 0.6rem;
+      align-items: baseline;
+      padding: 0.3rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+
+    .meal-row:last-child { border-bottom: none; }
+
+    .meal-type {
+      min-width: 80px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .meal-desc { color: var(--text); line-height: 1.4; }
+
+    .shopping-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+
+    .shop-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: #3A3A3A;
+      padding: 0.4rem 0.6rem;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .shop-dot {
+      width: 8px; height: 8px;
+      background: var(--green-mid);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ── History ──────────────────────────── */
+    .history-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 0.75rem;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: box-shadow 0.15s, border-color 0.15s;
+    }
+
+    .history-card:hover { box-shadow: var(--shadow-md); border-color: #C8D8CA; }
+
+    .history-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.6rem;
+    }
+
+    .goal-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: var(--green-light);
+      color: var(--green-dark);
+    }
+
+    .history-date { font-size: 0.78rem; color: var(--muted); }
+
+    .history-pantry {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .history-preview {
+      font-size: 0.85rem;
+      color: #3A3A3A;
+      line-height: 1.5;
+    }
+
+    .history-full { display: none; margin-top: 1rem; border-top: 1px solid var(--border); padding-top: 1rem; }
+    .history-full.open { display: block; }
+    .toggle-btn {
+      background: none; border: none; color: var(--green-mid);
+      font-size: 0.82rem; font-weight: 600; cursor: pointer;
+      padding: 0.4rem 0; font-family: inherit; width: auto; margin-top: 0.5rem;
+    }
+
+    .empty-state {
+      text-align: center; padding: 3rem 1rem; color: var(--muted);
+    }
+
+    .empty-state .icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+    .empty-state p { font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">🌿</div>
+    <div class="brand">
+      <h1>Barik</h1>
+      <p>Personalized meal planning</p>
+    </div>
+  </header>
+
+  <!-- Toast -->
+  <div id="toast"></div>
+
+  <div class="container">
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <div class="tab active" onclick="showTab('register')">My Profile</div>
+      <div class="tab" onclick="showTab('generate')">Meal Plan</div>
+      <div class="tab" onclick="showTab('history')">History</div>
+    </div>
+
+    <!-- ═══════════════════════════
+         PAGE 1 — Profile
+    ═══════════════════════════ -->
+    <div id="page-register" class="page active">
+      <div class="card">
+        <div class="card-title">Create your profile</div>
+        <div class="card-subtitle">Tell us about yourself so we can tailor your meal plan.</div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>First Name</label>
+            <input id="r-name" type="text" placeholder="Alex" />
+          </div>
+          <div class="field">
+            <label>Email</label>
+            <input id="r-email" type="email" placeholder="alex@email.com" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>Age</label>
+            <input id="r-age" type="number" placeholder="25" />
+          </div>
+          <div class="field">
+            <label>Goal</label>
+            <select id="r-goal">
+              <option value="weight_loss">Weight Loss</option>
+              <option value="muscle_gain">Muscle Gain</option>
+              <option value="maintenance">Maintenance</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>Weight (kg)</label>
+            <input id="r-weight" type="number" placeholder="70" />
+          </div>
+          <div class="field">
+            <label>Height (cm)</label>
+            <input id="r-height" type="number" placeholder="175" />
+          </div>
+        </div>
+
+        <button class="btn" onclick="registerUser()">Create Profile</button>
+        <div id="register-alert" class="alert"></div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════
+         PAGE 2 — Meal Plan
+    ═══════════════════════════ -->
+    <div id="page-generate" class="page">
+      <div class="card">
+        <div class="card-title">Generate your meal plan</div>
+        <div class="card-subtitle">Enter what's in your pantry and we'll handle the rest.</div>
+
+        <div class="field">
+          <label>User ID</label>
+          <input id="g-userid" type="number" placeholder="Auto-filled after creating profile" />
+        </div>
+
+        <div class="field">
+          <label>Dietary Goal</label>
+          <select id="g-goal">
+            <option value="weight_loss">Weight Loss</option>
+            <option value="muscle_gain">Muscle Gain</option>
+            <option value="maintenance">Maintenance</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Pantry Items</label>
+          <textarea id="g-pantry" placeholder="e.g. chicken breast, brown rice, broccoli, eggs, olive oil"></textarea>
+        </div>
+
+        <button class="btn" id="gen-btn" onclick="generatePlan()">Generate 7-Day Plan</button>
+        <div id="generate-alert" class="alert"></div>
+      </div>
+
+      <!-- Loading -->
+      <div class="card loading-wrap" id="loading-card">
+        <div class="spinner"></div>
+        <div>
+          <strong>Your plan is being crafted</strong>
+          <p>Our AI is searching nutrition data and building your week — this takes about 20 seconds.</p>
+        </div>
+      </div>
+
+      <!-- Result -->
+      <div class="card meal-output" id="meal-output"></div>
+    </div>
+
+    <!-- ═══════════════════════════
+         PAGE 3 — History
+    ═══════════════════════════ -->
+    <div id="page-history" class="page">
+      <div class="card">
+        <div class="card-title">Your past plans</div>
+        <div class="card-subtitle">Look up previously generated meal plans.</div>
+        <div class="field" style="margin-bottom:0">
+          <label>User ID</label>
+          <input id="h-userid" type="number" placeholder="Enter your User ID" />
+        </div>
+        <button class="btn" onclick="loadHistory()">Load History</button>
+        <div id="history-alert" class="alert"></div>
+      </div>
+      <div id="history-list"></div>
+    </div>
+
+  </div><!-- end .container -->
+
+
+  <script>
+    const API = "http://localhost:8000";  
+    // const API = "http://10.101.135.107:8000";
+
+    // ── Tab navigation ────────────────────────────────
+    function showTab(name) {
+      const names = ["register", "generate", "history"];
+      document.querySelectorAll(".tab").forEach((t, i) => t.classList.toggle("active", names[i] === name));
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.getElementById("page-" + name).classList.add("active");
+    }
+
+    // ── Toast ─────────────────────────────────────────
+    let toastTimer;
+    function toast(msg, type = "success") {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.className = `show ${type}`;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 3500);
+    }
+
+    // ── Inline alert ──────────────────────────────────
+    function showAlert(id, msg, type) {
+      const el = document.getElementById(id);
+      el.textContent = msg;
+      el.className = `alert ${type}`;
+    }
+
+    function hideAlert(id) {
+      document.getElementById(id).className = "alert";
+    }
+
+    // ── POST /users ───────────────────────────────────
+    async function registerUser() {
+      const body = {
+        name:         document.getElementById("r-name").value.trim(),
+        email:        document.getElementById("r-email").value.trim(),
+        age:          parseInt(document.getElementById("r-age").value),
+        weight_kg:    parseFloat(document.getElementById("r-weight").value),
+        height_cm:    parseFloat(document.getElementById("r-height").value),
+        dietary_goal: document.getElementById("r-goal").value,
+      };
+
+      if (!body.name || !body.email || !body.age) {
+        return showAlert("register-alert", "Please fill in all fields.", "error");
+      }
+
+      hideAlert("register-alert");
+
+      try {
+        const res  = await fetch(`${API}/users/`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Could not create profile");
+
+        document.getElementById("g-userid").value = data.id;
+        document.getElementById("h-userid").value = data.id;
+        document.getElementById("g-goal").value   = body.dietary_goal;
+
+        toast(`Profile created! Your User ID is ${data.id}`);
+        setTimeout(() => showTab("generate"), 600);
+
+      } catch (err) {
+        showAlert("register-alert", err.message, "error");
+      }
+    }
+
+    // ── POST /meal-plans/generate ─────────────────────
+    async function generatePlan() {
+      const userId = parseInt(document.getElementById("g-userid").value);
+      const pantry = document.getElementById("g-pantry").value.trim();
+      const goal   = document.getElementById("g-goal").value;
+
+      if (!userId || !pantry) {
+        return showAlert("generate-alert", "Please enter your User ID and at least one pantry item.", "error");
+      }
+
+      hideAlert("generate-alert");
+
+      const btn    = document.getElementById("gen-btn");
+      const output = document.getElementById("meal-output");
+      const loader = document.getElementById("loading-card");
+
+      btn.disabled = true;
+      output.classList.remove("show");
+      loader.classList.add("show");
+
+      const pantryItems = pantry.split(",").map(s => s.trim()).filter(Boolean);
+
+      try {
+        const res  = await fetch(`${API}/meal-plans/generate`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ user_id: userId, dietary_goal: goal, pantry_items: pantryItems }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Failed to generate plan");
+
+        loader.classList.remove("show");
+        output.innerHTML = renderMealPlan(data.meal_plan_text);
+        output.classList.add("show");
+        toast("Your 7-day plan is ready!");
+
+      } catch (err) {
+        loader.classList.remove("show");
+        showAlert("generate-alert", err.message, "error");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // ── GET /meal-plans/user/{id} ─────────────────────
+    async function loadHistory() {
+      const userId = parseInt(document.getElementById("h-userid").value);
+      if (!userId) return showAlert("history-alert", "Please enter a User ID.", "error");
+
+      hideAlert("history-alert");
+      document.getElementById("history-list").innerHTML = "";
+
+      try {
+        const res  = await fetch(`${API}/meal-plans/user/${userId}`);
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Could not load history");
+
+        const list = document.getElementById("history-list");
+
+        if (!data.length) {
+          list.innerHTML = `<div class="empty-state"><div class="icon">🍽️</div><p>No meal plans found for this user.</p></div>`;
+          return;
+        }
+
+        hideAlert("history-alert");
+
+        // Build the entire HTML string first, then set innerHTML ONCE.
+        // Using innerHTML += in a loop re-parses the DOM each iteration
+        // and corrupts element IDs, breaking getElementById in toggleHistory.
+        let html = "";
+        data.reverse().forEach((plan, i) => {
+          const date    = new Date(plan.created_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+          const goalStr = plan.dietary_goal.replace("_", " ");
+          const pantry  = Array.isArray(plan.pantry_items) ? plan.pantry_items.join(", ") : plan.pantry_items;
+          const preview = plan.meal_plan_text.replace(/[#*-]/g, "").trim().slice(0, 140) + "...";
+          // escape the raw text so HTML tags in meal_plan_text don't break the DOM
+          const safeText = plan.meal_plan_text
+            .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+          html += `
+            <div class="history-card">
+              <div class="history-meta">
+                <span class="goal-pill">${goalStr}</span>
+                <span class="history-date">${date}</span>
+              </div>
+              <div class="history-pantry">Pantry: ${pantry}</div>
+              <div class="history-preview">${preview}</div>
+              <div class="history-full" id="hfull-${i}">
+                <pre style="white-space:pre-wrap;font-family:inherit;font-size:0.85rem;line-height:1.7;color:#3A3A3A">${safeText}</pre>
+              </div>
+              <button class="toggle-btn" data-idx="${i}" onclick="toggleHistory(this)">View full plan ↓</button>
+            </div>
+          `;
+        });
+        list.innerHTML = html;
+
+      } catch (err) {
+        showAlert("history-alert", err.message, "error");
+      }
+    }
+
+    function toggleHistory(btn) {
+      const i    = btn.dataset.idx;
+      const el   = document.getElementById("hfull-" + i);
+      const open = el.classList.toggle("open");
+      btn.textContent = open ? "Collapse ↑" : "View full plan ↓";
+    }
+
+    // ── Markdown → nice HTML renderer ─────────────────
+    function renderMealPlan(text) {
+      const lines  = text.split("\n");
+      let html     = "";
+      let inList   = false;
+      let dayData  = {};   // {label, meals: [{type, desc}]}
+      let days     = [];
+      let shopping = [];
+      let inShopping = false;
+      let calorieLine = "";
+
+      // first pass — extract structure
+      lines.forEach(line => {
+        const t = line.trim();
+
+        if (!t) return;
+
+        // calorie target
+        if (/calori/i.test(t) && /\d{3,4}/.test(t)) {
+          const match = t.match(/[\d,]+\s*kcal/i) || t.match(/\*\*[\d,]+\*\*/);
+          if (match) calorieLine = match[0].replace(/\*\*/g, "");
+        }
+
+        // Day headers
+        if (/^####\s*day\s*\d/i.test(t)) {
+          if (dayData.label) days.push({ ...dayData });
+          dayData = { label: t.replace(/^#+\s*/, ""), meals: [] };
+          inShopping = false;
+          return;
+        }
+
+        // Meal rows inside a day — AI returns "- **Breakfast:** ..." so match anywhere in line
+        if (dayData.label && /\*\*(breakfast|lunch|dinner|snack)\*\*/i.test(t)) {
+          const type = t.match(/\*\*(.*?)\*\*/)[1];
+          const desc = t.replace(/^[-•]\s*/, "").replace(/\*\*.*?\*\*:?\s*/, "").replace(/\*\*/g, "");
+          dayData.meals.push({ type, desc });
+          return;
+        }
+
+        // Shopping list header
+        if (/shopping/i.test(t)) { inShopping = true; return; }
+
+        // Shopping list items
+        if (inShopping && /^[-•*]\s/.test(t)) {
+          shopping.push(t.replace(/^[-•*]\s*/, "").replace(/\*\*/g, ""));
+        }
+      });
+
+      if (dayData.label) days.push({ ...dayData });
+
+      // ── Build HTML ──
+      if (calorieLine) {
+        html += `<div class="calorie-badge">🎯 Daily target: <strong>${calorieLine}</strong></div>`;
+      }
+
+      if (days.length) {
+        html += `<div style="font-size:0.78rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:var(--muted);margin-bottom:0.75rem;">7-Day Meal Plan</div>`;
+        days.forEach(day => {
+          const mealIcons = { breakfast: "☀️", lunch: "🥗", dinner: "🍽️", snack: "🍎" };
+          const mealsHtml = day.meals.map(m => `
+            <div class="meal-row">
+              <span class="meal-type">${(mealIcons[m.type.toLowerCase()] || "") + " " + m.type}</span>
+              <span class="meal-desc">${m.desc}</span>
+            </div>
+          `).join("");
+          html += `<div class="day-card"><div class="day-label">${day.label}</div>${mealsHtml}</div>`;
+        });
+      }
+
+      if (shopping.length) {
+        html += `<div style="font-size:0.78rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:var(--muted);margin:1.25rem 0 0.75rem;">Shopping List</div>`;
+        html += `<div class="shopping-grid">` + shopping.map(item =>
+          `<div class="shop-item"><div class="shop-dot"></div>${item}</div>`
+        ).join("") + `</div>`;
+      }
+
+      // fallback — if we couldn't parse structure, show plain text nicely
+      if (!days.length && !shopping.length) {
+        html = `<div style="white-space:pre-wrap;font-size:0.875rem;line-height:1.75;color:#3A3A3A">${text.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>").replace(/###\s*/g, "").replace(/####\s*/g, "")}</div>`;
+      }
+
+      return html;
+    }
+  </script>
+
+</body>
+</html>
